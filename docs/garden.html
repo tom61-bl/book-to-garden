@@ -148,6 +148,37 @@ a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:point
   .concept-detail h1{font-size:34px}.page{padding:28px 16px 56px}
   .book-stats{grid-template-columns:repeat(2,1fr)}
 }
+
+/* === LR 风格：段落自问 + 挖空 + 掌握状态 === */
+.check-block{margin:20px 0;padding:18px 22px;background:var(--paper-2);border-radius:12px;border-left:3px solid var(--lemon)}
+.check-block .cb-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#B8860B;font-weight:600;margin-bottom:8px}
+.check-block .cb-q{font-size:14px;font-weight:500;margin-bottom:8px}
+.check-block .cb-a{font-size:13px;color:var(--ink-soft);display:none;padding-top:8px;border-top:1px dashed var(--border);margin-top:8px}
+.check-block.open .cb-a{display:block}
+.check-block .cb-toggle{font-size:12px;color:var(--accent);cursor:pointer;font-weight:500;margin-top:6px;display:inline-block}
+.cloze-block{margin:24px 0;padding:22px 24px;background:#fff;border:1px solid var(--border);border-radius:14px}
+.cloze-block .cl-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.cloze-block .cl-sentence{font-family:var(--serif);font-size:18px;line-height:1.7;color:var(--ink)}
+.cloze-block .cl-blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--accent);text-align:center;color:transparent;user-select:none;cursor:pointer;transition:.2s;margin:0 4px}
+.cloze-block .cl-blank:hover{background:var(--accent-light)}
+.cloze-block .cl-blank.revealed{color:var(--accent);border-bottom-color:var(--sage);user-select:auto}
+.cloze-block .cl-hint{font-size:12px;color:var(--ink-faint);margin-top:10px}
+.mastery-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.mastery-badge.mastered{background:#E8F5EC;color:var(--sage)}
+.mastery-badge.learning{background:var(--accent-light);color:var(--accent)}
+.mastery-badge.new{background:var(--paper-2);color:var(--ink-faint)}
+.mastery-btn{margin-top:20px;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:500;transition:.15s;cursor:pointer;border:1px solid var(--border)}
+.mastery-btn.not-mastered{background:#fff;color:var(--ink)}.mastery-btn.not-mastered:hover{border-color:var(--sage);color:var(--sage)}
+.mastery-btn.is-mastered{background:var(--sage);color:#fff;border-color:var(--sage)}
+.progress-bar-wrap{margin:20px 0}
+.progress-bar{height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--sage));border-radius:4px;transition:width .5s}
+.progress-text{font-size:12px;color:var(--ink-soft);margin-top:6px}
+.graph-node.mastered circle{stroke:var(--sage);stroke-width:4px;filter:drop-shadow(0 0 6px rgba(74,158,92,.5))}
+.graph-node.mastered text{fill:#fff}
+.concept-table tr.mastered-row{background:#F5FBF6}
+.concept-table tr.mastered-row:hover{background:#E8F5EC}
+
 </style>
 </head>
 <body>
@@ -177,37 +208,37 @@ const BOOKS = [
 {id:"critical-thinking",num:"01",title:"明辨式思维",en:"Critical Thinking",summary:"收集、筛选、审视证据并合理推理，得出公正审慎判断的一套方法——像做科学研究一样思考。",color:"#7B5EA7",
 concepts:[
  {id:"ct",name:"明辨式思维",en:"Critical Thinking",cat:"principle",stars:5,links:3,
-  summary:"基于大量观察和数据，提取规律、构建解释世界的模型，再用新信息检验、修正模型。",
+  summary:"基于大量观察和数据，提取规律、构建解释世界的模型，再用新信息检验、修正模型。",cloze:{text:"基于大量事实观察，提取规律、构建____，再用新信息检验、修正模型。",answer:"解释世界的模型"},
   content:`<p>成百上千年尺度上，只有讲求客观的科学在不断进步，而玄学和主观经验无法走向真相。明辨式思维就是把科学方法搬到日常思考中。</p>
   <h3>核心动作</h3><ul><li>基于大量事实观察，占有信息和数据</li><li>分析提取规律——事物运行的深层模式</li><li>构建解释世界、解决问题的模型</li><li>用更多信息检验，根据反馈修改模型</li></ul>
   <blockquote>生活在经验里，直到大厦崩塌。</blockquote>`,
   related:["five-step","evidence","eight-modules"]},
  {id:"five-step",name:"五步工作流",en:"Five-Step Workflow",cat:"principle",stars:5,links:2,
-  summary:"界定问题→搜集信息→构建解释模型→用模型解释辨析→迭代更新。",
+  summary:"界定问题→搜集信息→构建解释模型→用模型解释辨析→迭代更新。",cloze:{text:"明辨式思维五步：界定问题→____→构建解释模型→用模型解释辨析→迭代更新。",answer:"搜集信息"},
   content:`<p>以"网络游戏是否成瘾"为例：第一步问"什么是成瘾"，用清晰概念界定；第二步搜集成瘾的标志（不顾后果、耐受性）和神经基础；第三步构建模型——成瘾是黑化的学习，劫持多巴胺；第四步用模型辨析媒体观点；第五步随新证据迭代模型。</p>`,
   related:["ct","evidence"]},
  {id:"evidence",name:"证据分级",en:"Evidence Hierarchy",cat:"principle",stars:4,links:2,
-  summary:"最可信的证据是随机双盲对照试验，而非权威、经验或病人说好。",
+  summary:"最可信的证据是随机双盲对照试验，而非权威、经验或病人说好。",cloze:{text:"最可信的医学证据是____，而非权威、经验或病人说好。",answer:"随机双盲对照试验"},
   content:`<p>洋地黄（地高辛）本是无数医生的"毕生经验"，直到 1999 年《美国心脏医学学会杂志》论文证明：患者血液中地高辛含量越高，死亡风险越高。无论权威多大、经验多少、多少病人说好，最可信的证据仍然是随机双盲对照试验。</p>`,
   related:["ct","five-step"]},
  {id:"eight-modules",name:"论证八模块",en:"Eight Argument Modules",cat:"principle",stars:4,links:1,
-  summary:"问题、概念、数据、论点、前提、推论、影响——每个论点都应过这七关检查。",
+  summary:"问题、概念、数据、论点、前提、推论、影响——每个论点都应过这七关检查。",cloze:{text:"一个合理的论点应当是可溯源、____、未来可调整完善的。",answer:"可兼容"},
   content:`<p>一个合理的论点应当是可溯源（有证据）、可兼容（符合概念框架）、未来可调整完善的。检查清单：我的论点是什么？概念清晰吗？证据充分吗？前提必然为真吗？数据怎么推出结论的？被接受后有哪些影响？</p>`,
   related:["ct"]},
  {id:"analogy",name:"类比推理",en:"Analogical Reasoning",cat:"principle",stars:3,links:1,
-  summary:"人最常用的推论方式——把不熟悉的情况与熟悉的比较来理解和决策。",
+  summary:"人最常用的推论方式——把不熟悉的情况与熟悉的比较来理解和决策。",cloze:{text:"人最常用的推论方式是____——把不熟悉的与熟悉的比较。",answer:"类比推理"},
   content:`<p>类比推理通过将不熟悉的情况与熟悉的情况进行比较，帮助我们理解、判断和决策。但类比也是最容易出错的推论——两个事物在某方面相似，不代表在其他方面也相似。使用时要问：这个类比的关键差异是什么？</p>`,
   related:["eight-modules"]},
  {id:"external-locus",name:"外控归因",en:"External Locus of Control",cat:"principle",stars:3,links:1,
-  summary:"学习不顺归因基因，生活不顺归因环境——两种相反说法的共同点是“与当下的我无关”。",
+  summary:"学习不顺归因基因，生活不顺归因环境——两种相反说法的共同点是“与当下的我无关”。",cloze:{text:"学习不顺归因基因、生活不顺归因环境，共同点是____。",answer:"与当下的我无关"},
   content:`<p>吊诡的是：当学习不如意时，人们就相信基因决定论，归咎于先天的基因、天赋或智商；而当生活不如意时，却反过来相信环境决定论，归咎于后天的外部环境。这两种相反观点的共同特征是与当下的自己无关，结果是外控而非内控的。</p>`,
   related:["ct"]},
  {id:"new-illiteracy",name:"新型文盲",en:"New Illiteracy",cat:"principle",stars:3,links:1,
-  summary:"50年前文盲指不识字的人；现在没有跨学科知识、不能开拓前沿的人有沦为新型文盲的风险。",
+  summary:"50年前文盲指不识字的人；现在没有跨学科知识、不能开拓前沿的人有沦为新型文盲的风险。",cloze:{text:"没有跨学科知识、不能开拓前沿的人有沦为____的风险。",answer:"新型文盲"},
   content:`<p>短短 50 年前，所谓"文盲"还仅仅指不识字的人。而现在，程序化的信息搬运和执行岗位正在被人工智能大面积取代，如果一个人没有跨学科知识，无法成为开拓专业前沿的创造性人才，就有沦为"新型文盲"的风险。</p>`,
   related:["ct"]},
  {id:"autonomous-reason",name:"自主理性",en:"Autonomous Reason",cat:"principle",stars:4,links:1,
-  summary:"知识海洋没有彼岸，自主理性能跨百年千年积累——康德：启蒙是普通人有勇气运用自己的理性。",
+  summary:"知识海洋没有彼岸，自主理性能跨百年千年积累——康德：启蒙是普通人有勇气运用自己的理性。",cloze:{text:"康德说：启蒙是普通人有勇气____。",answer:"运用自己的理性"},
   content:`<p>自主理性能认识到：知识的海洋没有彼岸，个体生命不过是沧海之一粟，却能对此安之若素。除了立于潮头这一瞬对宇宙秩序之美的赞叹、自身的勇气和意志力，一个瞬息的生命没有别的价值堪当永恒。康德说，启蒙不是让极少数人启发大多数人，而是让普通人有勇气运用自己的理性。</p>`,
   related:["ct"]}
 ],
@@ -226,30 +257,30 @@ quizzes:[
 {id:"erikson",num:"02",title:"埃里克森毕生发展",en:"Erikson's Lifespan Development",summary:"人生每个阶段都有一对核心矛盾，平衡好它，就长出对应的自我力量。",color:"#4A9E5C",
 concepts:[
  {id:"lifespan",name:"毕生发展理论",en:"Lifespan Development Theory",cat:"principle",stars:5,links:3,
-  summary:"埃里克森最早提出：发展贯穿一生，每个阶段有一对核心矛盾，平衡好就长出自我力量。",
+  summary:"埃里克森最早提出：发展贯穿一生，每个阶段有一对核心矛盾，平衡好就长出自我力量。",cloze:{text:"埃里克森提出：发展贯穿一生，每个阶段有一对____，平衡好就长出自我力量。",answer:"核心矛盾"},
   content:`<p>埃里克森是最早提出毕生发展理论的心理学家，通过探索毕生发展历程，他解决了自己青少年时期"A我"和"B我"的矛盾。发展不是到成年就停止，而是贯穿一生的连续过程。</p>`,
   related:["early-adulthood","maturity","old-age"]},
  {id:"early-adulthood",name:"成年早期·爱",en:"Early Adulthood · Love",cat:"principle",stars:5,links:2,
-  summary:"21-45岁，核心矛盾爱vs孤独，自我力量是广义的爱，品质是亲密关系。",
+  summary:"21-45岁，核心矛盾爱vs孤独，自我力量是广义的爱，品质是亲密关系。",cloze:{text:"成年早期（21-45）核心矛盾是爱vs孤独，自我力量是____。",answer:"广义的爱"},
   content:`<p>工作后进入真实世界：人际交往、工作、社会运转由一个个复杂系统嵌套成混沌现实。在这样的复杂系统中，人必须自己发现和界定问题、拿出创造性方案、按反馈不断调整——这才是真正自主学习的开始。</p>
   <h3>矛盾</h3><p>一方面不愿投入事业或感情、没力气为他人付出、不敢承担麻烦；另一方面又孤独、缺乏深爱和有意义的生活。</p>
   <blockquote>弗洛伊德说：爱与工作。</blockquote>`,
   related:["lifespan","love-work"]},
  {id:"maturity",name:"成熟期·关切",en:"Maturity · Care",cat:"principle",stars:4,links:1,
-  summary:"46-65岁，核心矛盾繁衍vs停滞，品质是“关心”——超越私人生活，对更多人命运产生关切。",
+  summary:"46-65岁，核心矛盾繁衍vs停滞，品质是“关心”——超越私人生活，对更多人命运产生关切。",cloze:{text:"成熟期（46-65）核心矛盾是繁衍vs停滞，品质是____。",answer:"关心"},
   content:`<p>繁衍的冲动推动人超越私人生活和亲密关系，对社会和更多人的命运产生更广泛的关切，同时也使自己的生命获得扩张的动力和意义。良好平衡的繁衍感产生的自我品质是"关心"。</p>`,
   related:["lifespan"]},
  {id:"old-age",name:"老年期·智慧",en:"Old Age · Wisdom",cat:"principle",stars:4,links:1,
-  summary:"65岁以上，核心矛盾自我完整vs绝望，品质是睿智——意义的创造与仁慈。",
+  summary:"65岁以上，核心矛盾自我完整vs绝望，品质是睿智——意义的创造与仁慈。",cloze:{text:"老年期核心矛盾是自我完整vs绝望，品质是____。",answer:"睿智"},
   content:`<p>从老年期产生的良好自我品质是"睿智"，包括意义的创造和仁慈这两层含义。这是一种对生命的积极关注和持续的个人成长，即使面对死亡迫近的现实。他带着突破自我围墙的爱，感到对人们的普遍共情和悲悯。</p>
   <blockquote>这一生，不论结果，不论何时，他都在热爱着、奋进着。</blockquote>`,
   related:["lifespan"]},
  {id:"adolescence",name:"青春期·混乱即机遇",en:"Adolescence · Chaos as Opportunity",cat:"principle",stars:4,links:1,
-  summary:"不稳定和混乱恰恰标志着大脑发展的飞跃期和令人激动的机会期。",
+  summary:"不稳定和混乱恰恰标志着大脑发展的飞跃期和令人激动的机会期。",cloze:{text:"青春期的不稳定和混乱恰恰标志着____。",answer:"大脑发展的飞跃期"},
   content:`<p>虽然青春期的标签是"叛逆""危机""不好管"，但和婴儿期一样，不稳定和混乱恰恰标志着大脑发展的飞跃期和令人激动的机会期。生物层面，童年与青春期到青年期是大脑可塑性的两大机遇期；但生物基础并非一切，持续的经验塑造力更大。</p>`,
   related:["lifespan"]},
  {id:"love-work",name:"爱与工作",en:"Love and Work",cat:"principle",stars:4,links:1,
-  summary:"弗洛伊德：人怎样才能活得幸福？爱与工作。工作本应是幸福的源头。",
+  summary:"弗洛伊德：人怎样才能活得幸福？爱与工作。工作本应是幸福的源头。",cloze:{text:"弗洛伊德说：人怎样才能活得幸福？____。",answer:"爱与工作"},
   content:`<p>人怎样才能活得幸福呢？弗洛伊德说：爱与工作。工作本应是幸福的源头，停止了工作，会离幸福更远。人能否从工作中感到幸福，在于如何认识自己工作的意义和价值。</p>`,
   related:["early-adulthood"]}
 ],
@@ -265,38 +296,38 @@ quizzes:[
   {q:"埃里克森用毕生发展理论解决了自己的什么问题？",opts:["职业选择","青少年时期A我和B我的矛盾","婚姻问题","财务危机"],a:1}]
 ]},
 
-{id:"five-elements",num:"03",title:"学习五元素与注意力",en:"Five Elements & Attention",summary:"高效学习不是往脑子里塞东西，而是在最近学习区里，调动注意力、主动构建、有效练习并拿到有效反馈。",color:"#E8652A",
+{id:"five-elements",num:"03",title:"学习五元素与注意力",en:"Five Elements & Attention",summary:"高效学习不是往脑子里塞东西，而是在最近学习区里，调动注意力、主动构建、有效练习并拿到有效反馈。",cloze:{text:"学习五元素：最近学习区、____、主动参与、有效练习、有效反馈。",answer:"注意力"},color:"#E8652A",
 concepts:[
  {id:"five-elements",name:"学习五元素",en:"Five Elements of Learning",cat:"principle",stars:5,links:4,
   summary:"最近学习区、注意力、主动参与、有效练习、有效反馈——五个环环相扣的元素。",
   content:`<p>这本书把学习拆成五个环环相扣的元素：找准最近学习区（内容不过难也不过易）；学会调集和引导注意力（思考的水车靠它推动）；主动参与（大脑不是空仓库）；有效练习（科学方法事半功倍）；有效反馈（能追溯到知识点、可迭代）。</p>`,
   related:["zpd","attention-network","alerting","executive"]},
  {id:"zpd",name:"最近学习区",en:"Zone of Proximal Development",cat:"principle",stars:5,links:1,
-  summary:"介于舒适区和恐慌区之间，内容刚好跳一跳够得着，学习效率最高。",
+  summary:"介于舒适区和恐慌区之间，内容刚好跳一跳够得着，学习效率最高。",cloze:{text:"最近学习区介于____之间，内容刚好跳一跳够得着。",answer:"舒适区和恐慌区"},
   content:`<p>内容太简单会无聊，太难会恐慌；刚好跳一跳够得着的地方，学习效率最高。对应到日常，就是别拿别人的进度横向比较，也别定超出当前能力的目标。介于舒适区和恐慌区之间的地带叫作最近学习区，又称最近发展区。</p>`,
   related:["five-elements"]},
  {id:"attention-network",name:"注意力网络模型",en:"Attention Network Theory",cat:"principle",stars:5,links:3,
-  summary:"注意力分三个功能性神经网络：警觉性、方向性、执行注意力，像接力一样依次启动。",
+  summary:"注意力分三个功能性神经网络：警觉性、方向性、执行注意力，像接力一样依次启动。",cloze:{text:"注意力分三个系统：警觉性、方向性、____。",answer:"执行注意力"},
   content:`<p>该理论将注意力划分为三个主要的功能性神经网络——警觉性注意力、方向性注意力和执行注意力。三种注意力不是平行开关，而是"先警觉点亮、再方向聚焦、最后执行调控"的链条。</p>`,
   related:["alerting","orienting","executive"]},
  {id:"alerting",name:"警觉性注意力",en:"Alerting Attention",cat:"principle",stars:4,links:2,
-  summary:"像瞬间爆闪的强光灯，释放肾上腺素等神经递质；被过度刺激会耗尽资源。",
+  summary:"像瞬间爆闪的强光灯，释放肾上腺素等神经递质；被过度刺激会耗尽资源。",cloze:{text:"刷完短视频再看书觉得智力下降，是因为____被耗尽了。",answer:"警觉性注意力"},
   content:`<p>像瞬间爆闪的强光灯。爆闪瞬间释放大量神经递质——肾上腺素、去甲肾上腺素、乙酰胆碱。某刺激被过度关注时，感官输入的皮质会重组：神经资源被重新分配到这个刺激的处理上，忽略其他输入。这就是为什么刷完短视频再看书，会觉得"智力下降"——不是真变笨，是警觉性资源被耗尽了。</p>`,
   related:["attention-network","cortical"]},
  {id:"orienting",name:"方向性注意力",en:"Orienting Attention",cat:"principle",stars:3,links:1,
-  summary:"像夜晚行车的车前灯，能在一定范围内对特定事物保持追踪。",
+  summary:"像夜晚行车的车前灯，能在一定范围内对特定事物保持追踪。",cloze:{text:"方向性注意力像夜晚行车的____，对特定事物保持追踪。",answer:"车前灯"},
   content:`<p>像夜晚行车的车前灯，可以在一定范围内对特定事物保持追踪，把焦点从背景里捞出来。它负责"看哪里"的选择。</p>`,
   related:["attention-network"]},
  {id:"executive",name:"执行注意力",en:"Executive Attention",cat:"principle",stars:4,links:2,
-  summary:"负责注意力本身的管理和调控，主要脑区是前扣带回和前额叶。",
+  summary:"负责注意力本身的管理和调控，主要脑区是前扣带回和前额叶。",cloze:{text:"执行注意力主要脑区是____和前额叶。",answer:"前扣带回"},
   content:`<p>主要负责注意力的管理和调控，主要脑区是前扣带回和前额叶。语言的听说读写篇幅长、信息多，全靠它在较长时间内持续监控、不断形成预期、分析意义，才能把握对方的意思。</p>`,
   related:["attention-network","five-elements"]},
  {id:"cortical",name:"皮质重组",en:"Cortical Reorganization",cat:"principle",stars:3,links:1,
-  summary:"某种刺激被过度关注时，神经资源被重新分配到这个刺激，忽略其他感官输入。",
+  summary:"某种刺激被过度关注时，神经资源被重新分配到这个刺激，忽略其他感官输入。",cloze:{text:"过度关注某刺激时，____会把神经资源重新分配到这个刺激。",answer:"皮质重组"},
   content:`<p>感官输入的皮质重组原理揭示，当某种特定刺激被大脑过度关注时，神经资源可能被重新分配到对这个刺激的处理上，而忽略其他相关的感官输入。短视频之所以害人，是因为它滥用了警觉性注意力，把神经资源一次性榨干。</p>`,
   related:["alerting"]},
  {id:"comfort-panic",name:"舒适区vs恐慌区",en:"Comfort vs Panic Zone",cat:"principle",stars:3,links:1,
-  summary:"太简单无聊，太难恐慌；最近学习区在两者之间。",
+  summary:"太简单无聊，太难恐慌；最近学习区在两者之间。",cloze:{text:"内容太简单会无聊，太难会恐慌，____才高效。",answer:"最近学习区"},
   content:`<p>学习内容需要找准"最近学习区"——不过难也不过易。太简单会陷入舒适区感到无聊，太难会陷入恐慌区感到焦虑。介于两者之间的地带才是高效学习发生的地方。</p>`,
   related:["zpd"]}
 ],
@@ -315,48 +346,48 @@ quizzes:[
 {id:"memory-engagement",num:"04",title:"主动参与、记忆与内驱",en:"Engagement, Memory & Motivation",summary:"记忆不是搬运，而是对信息做深度加工、结成网络；学习的魔法是积累，改变靠最小行动目标和“我想要”。",color:"#E8B923",
 concepts:[
  {id:"active-engagement",name:"主动参与",en:"Active Engagement",cat:"principle",stars:5,links:2,
-  summary:"消极的有机体什么也学不到；学习就是打通个人与世界的关联。",
+  summary:"消极的有机体什么也学不到；学习就是打通个人与世界的关联。",cloze:{text:"大量实验支持：____什么也学不到。",answer:"消极的有机体"},
   content:`<p>大量实验支持：消极的有机体什么也学不到。求知与思考本应是人类的欲望，像饥饿感一样。当旁观者的时间越久，就越感到自己和世界隔绝——学习就是打通个人与世界的关联，让个人的情感奔涌，涌入客观世界。</p>`,
   related:["consumerism","depth-encoding"]},
  {id:"consumerism",name:"消费主义偷走学习",en:"Consumerism Steals Learning",cat:"principle",stars:4,links:1,
-  summary:"读书变成购买（买讲解）、做题变成购买（APP收集错题）、学英语变成购买（外教课）。",
+  summary:"读书变成购买（买讲解）、做题变成购买（APP收集错题）、学英语变成购买（外教课）。",cloze:{text:"读书变成购买、做题变成购买、学英语变成购买——这是____偷走学习。",answer:"消费主义"},
   content:`<p>当"消费"溢出经济活动、主导精神世界，就成了消费主义。读书变成购买（花钱买现成讲解）、做题变成购买（花钱让APP收集错题）、学英语变成购买（300元30分钟外教）。凡是不可购买、不可横向比较之物，就不被看见——这正是教育军备竞赛的心理根源。</p>`,
   related:["active-engagement"]},
  {id:"three-memories",name:"三种长时记忆",en:"Three Long-Term Memories",cat:"principle",stars:5,links:3,
-  summary:"情节记忆（个人经历）、程序性记忆（小脑/运动）、语义记忆（概念与规则）。",
+  summary:"情节记忆（个人经历）、程序性记忆（小脑/运动）、语义记忆（概念与规则）。",cloze:{text:"长时记忆分三种：情节记忆、程序性记忆、____。",answer:"语义记忆"},
   content:`<p>长时记忆分三种：情节记忆是个人化的，像生命中某年某月某一天的脑内电影；程序性记忆存储在小脑中，主要和感知与运动系统相关，例如骑自行车、学游泳；语义记忆除了概念构成的知识体系之外，还包括一些原则和规则。</p>`,
   related:["episodic","procedural","semantic"]},
  {id:"episodic",name:"情节记忆",en:"Episodic Memory",cat:"principle",stars:3,links:1,
-  summary:"个人化的，像某年某月某天的脑内电影。",
+  summary:"个人化的，像某年某月某天的脑内电影。",cloze:{text:"____是个人化的，像某年某月某天的脑内电影。",answer:"情节记忆"},
   content:`<p>情节记忆是个人化的，就像生命中某年某月某一天的脑内电影。它记录的是"我在什么时间、什么地点、经历了什么"，带有强烈的个人色彩和情感标记。</p>`,
   related:["three-memories"]},
  {id:"procedural",name:"程序性记忆",en:"Procedural Memory",cat:"principle",stars:3,links:1,
-  summary:"存储在小脑，与感知运动相关，如骑车、游泳——“知道怎么做”。",
+  summary:"存储在小脑，与感知运动相关，如骑车、游泳——“知道怎么做”。",cloze:{text:"程序性记忆存储在____，与感知运动相关。",answer:"小脑"},
   content:`<p>程序性记忆存储在小脑中，主要和感知与运动系统相关，例如骑自行车、学游泳。它是"知道怎么做"的记忆，一旦学会很难忘记，但也很难用语言描述清楚。</p>`,
   related:["three-memories"]},
  {id:"semantic",name:"语义记忆",en:"Semantic Memory",cat:"principle",stars:4,links:1,
-  summary:"概念构成的知识体系，以及背后的原则和规则——“知道是什么”。",
+  summary:"概念构成的知识体系，以及背后的原则和规则——“知道是什么”。",cloze:{text:"语义记忆包括概念构成的知识体系，以及背后的____。",answer:"原则和规则"},
   content:`<p>除了概念构成的知识体系之外，语义记忆还包括一些原则和规则。小白与高手的差别，关键不仅在于高级思维能力的差距，也包括记忆储备的差距。如果记忆像把图书馆开成没有分类的废纸仓库，使用时就无法以最高效通路激活。</p>`,
   related:["three-memories"]},
  {id:"depth-encoding",name:"编码深度决定记忆",en:"Depth of Encoding",cat:"principle",stars:5,links:2,
-  summary:"记忆质量取决于编码时对信息处理的深度——给内容赋予层级和意义。",
+  summary:"记忆质量取决于编码时对信息处理的深度——给内容赋予层级和意义。",cloze:{text:"记忆质量取决于编码时对信息处理的____。",answer:"深度"},
   content:`<p>"那些我们不曾深入思考的东西，很快就会被忘却。"记忆的质量取决于我们在记忆编码时对信息处理的深度，即给初级记忆中的内容赋予层级和意义。大脑最渴望寻求的是意义与理解：如果大脑能把词句构建成一个连贯的理解框架，并放在完整的画面中，记忆就能更轻松准确。</p>`,
   related:["active-engagement","four-memory-tips"]},
  {id:"four-memory-tips",name:"提升记忆四招",en:"Four Memory Techniques",cat:"principle",stars:4,links:1,
-  summary:"散点结网、制造场景、抽象视觉化、测试再现。",
+  summary:"散点结网、制造场景、抽象视觉化、测试再现。",cloze:{text:"提升记忆四招：散点结网、制造场景、____、测试再现。",answer:"抽象视觉化"},
   content:`<p>1. 散点结网：自己思考加工，把孤立知识点连成网络。2. 制造场景：把知识按场景主题组织（如单词按场景分类）。3. 抽象视觉化：画树状图、包含关系图、时间轴，把抽象变画面。4. 测试再现：学完立刻提取，极大帮助记忆。</p>`,
   related:["depth-encoding"]},
  {id:"self-efficacy",name:"自我效能",en:"Self-Efficacy",cat:"principle",stars:4,links:1,
-  summary:"多大程度上相信自己的行为能带来预期结果——相信方向盘握在自己手里。",
+  summary:"多大程度上相信自己的行为能带来预期结果——相信方向盘握在自己手里。",cloze:{text:"自我效能是多大程度上相信____握在自己手里。",answer:"方向盘"},
   content:`<p>什么是"自我效能"？简单地说，就是一个人在多大程度上相信自己的行为能产生自己所预期的结果，多大程度上相信方向盘掌握在自己手里。自我效能高的人更愿意面对挑战，因为他们相信努力会有回报。</p>`,
   related:["min-action"]},
  {id:"min-action",name:"最小行动+持续记录",en:"Minimum Action + Tracking",cat:"principle",stars:5,links:2,
-  summary:"拆分最小可执行目标+持续记录，把偶然努力变成长期行为，实现外控转内控。",
+  summary:"拆分最小可执行目标+持续记录，把偶然努力变成长期行为，实现外控转内控。",cloze:{text:"变外控为内控的关键：拆分最小可执行目标+____。",answer:"持续记录"},
   content:`<p>"每天读书半小时""每天解决3个数学问题"，这类清晰且可执行的小目标能立刻带来明确的反馈。记录可以帮你对抗"一夜之间变好"的冲动和"一念之间放弃"的冲动。变外控为内控的关键，就是通过拆分最小可执行目标和持续记录，将偶然为之的努力变成长期稳固的行为。</p>
   <blockquote>《贫穷的本质》：穷人难走出贫穷陷阱，正是因为定不明确的理想目标、发现达不到就放弃。</blockquote>`,
   related:["self-efficacy","play"]},
  {id:"play",name:"二分教八分练",en:"20% Teach, 80% Practice",cat:"principle",stars:4,links:1,
-  summary:"变“你必须”为“我想要”——play的核心是自主操作，在玩中完成大量非正式练习。",
+  summary:"变“你必须”为“我想要”——play的核心是自主操作，在玩中完成大量非正式练习。",cloze:{text:"英文play的核心含义是____，在玩中完成大量非正式练习。",answer:"自主操作"},
   content:`<p>英文的"play"一词，同时包括了演奏、打球、下棋、玩耍等多重含义，而统一的核心含义是"自主操作"。"玩"意味着沉浸其中，自然欲罢不能，学习者本人忍不住反反复复去做，并由本人根据反馈自主做出调适。在"玩"中，学习者进行了大量的非正式练习、重组和内化。</p>`,
   related:["min-action"]}
 ],
@@ -375,44 +406,44 @@ quizzes:[
 {id:"practice-feedback",num:"05",title:"有效练习与有效反馈",en:"Effective Practice & Feedback",summary:"练习要讲时机、换花样、打散间隔、主动提取；反馈要能追溯到知识点、让你反复改进直到掌握。",color:"#E8652A",
 concepts:[
  {id:"interleaved",name:"穿插练习",en:"Interleaved Practice",cat:"practice",stars:5,links:3,
-  summary:"把不同技能单位混在一起练，逼大脑离开舒适区做更深的区分和比较。",
+  summary:"把不同技能单位混在一起练，逼大脑离开舒适区做更深的区分和比较。",cloze:{text:"穿插练习前先要把复杂技能分解成更小的____。",answer:"单位"},
   content:`<p>穿插练习的前提是"有可供穿插的单位"——先把复杂知识和技能分解成更小的单位，然后把不同单位混在一起练习。集中练习同一种任务时，大脑处于"舒适区"，只需要浅层识别。而穿插练习迫使大脑对类似任务不断区分、回想各自要点，进行更深层次的处理和比较。</p>
   <blockquote>每当我们逼迫大脑多走一步，额外多付出一点努力时，就会带来额外的好处。</blockquote>`,
   related:["spaced","retrieval","rich"]},
  {id:"spaced",name:"分散练习",en:"Spaced Practice",cat:"practice",stars:5,links:2,
-  summary:"拉开练习间隔，创造更多睡眠机会，新知识的巩固必须通过睡眠。",
+  summary:"拉开练习间隔，创造更多睡眠机会，新知识的巩固必须通过睡眠。",cloze:{text:"分散练习创造更多____机会，新知识的巩固必须通过它。",answer:"睡眠"},
   content:`<p>分散练习（间隔重复）是认知科学中最被反复验证的学习策略之一。拉开间隔更能促使大脑重新布线。第二个原因是这样能创造更多睡眠的机会，而新知识的巩固必须通过睡眠完成。作者大二时把《牛津高阶》1600多页剪开，每50页订成一个小本，变成30多本——这就是分散到日常的极端例子。</p>`,
   related:["interleaved","retrieval"]},
  {id:"retrieval",name:"提取练习",en:"Retrieval Practice",cat:"practice",stars:5,links:3,
-  summary:"主动回忆比反复阅读有效得多，最典型最有效的方式就是测试。",
+  summary:"主动回忆比反复阅读有效得多，最典型最有效的方式就是测试。",cloze:{text:"主动提取最典型、最有效的方式是____。",answer:"测试"},
   content:`<p>标出几个关键词（重要概念），先自己讲：用了什么概念去解释问题、举了什么例子，然后对照文章查漏。主动提取的最典型、最有效的方式就是测试。那些我们不曾深入思考的东西，很快就会被忘却。</p>`,
   related:["feynman","concept-card","spaced"]},
  {id:"feynman",name:"费曼技巧",en:"Feynman Technique",cat:"practice",stars:4,links:2,
-  summary:"用自己的话重新表述，自己举实例，检验新知识是否真的理解。",
+  summary:"用自己的话重新表述，自己举实例，检验新知识是否真的理解。",cloze:{text:"费曼技巧：用____重新表述，自己举实例检验。",answer:"自己的话"},
   content:`<p>费曼从小就有个习惯：不管别人告诉他什么现成的定理和知识，他都要用自己的话重新表述一遍，自己要举实例，看是否符合定义的描述，从而检验新知识的合理性。四步法：选概念假装教给12岁孩子→用最简单语言解释→简化和类比→自己举例验证。</p>`,
   related:["retrieval","concept-card"]},
  {id:"concept-card",name:"概念卡片",en:"Concept Cards",cat:"practice",stars:4,links:1,
-  summary:"正面只有一个词（概念），反面才是定义、论证和举例，随时随地自测。",
+  summary:"正面只有一个词（概念），反面才是定义、论证和举例，随时随地自测。",cloze:{text:"概念卡片正面只有一个词，反面才是____。",answer:"定义、论证和举例"},
   content:`<p>万物皆可"刷卡"。从百科、教材、专著、论文中摘录出概念名词和定理，做成卡片，随时随地给自己测试。卡片的正面只有一个词（概念），反面才是定义、论证和举例等信息。配合间隔重复系统（如 Anki）使用效果最佳。</p>`,
   related:["retrieval","feynman"]},
  {id:"feedback-loop",name:"有效反馈闭环",en:"Effective Feedback Loop",cat:"feedback",stars:5,links:2,
-  summary:"对答案→追溯知识点→针对性跟进练习→再测，循环往复直到掌握。",
+  summary:"对答案→追溯知识点→针对性跟进练习→再测，循环往复直到掌握。",cloze:{text:"好反馈的关键是错题能挂到____上的具体节点。",answer:"知识树"},
   content:`<p>做完题当场对答案 → 追溯到题目所属知识点 → 做针对性跟进练习 → 再测同类题 → 正确率上升 → 循环往复直到彻底掌握。关键是错题能挂到"知识树"上的具体节点，而不是对完答案就扔。可汗学院就是这个思路的样板。</p>`,
   related:["comparison","two-pains"]},
  {id:"comparison",name:"对比练习",en:"Comparison Practice",cat:"feedback",stars:4,links:1,
-  summary:"没有标准答案的输出练习，用「和范本对比」来制造反馈。",
+  summary:"没有标准答案的输出练习，用「和范本对比」来制造反馈。",cloze:{text:"写作口语没有标准答案时，用____制造反馈。",answer:"对比练习"},
   content:`<p>写作和口语等输出练习，没有明确对错答案，怎么得到有效反馈？有个非常简单的方法，效果比外教真人一对一还好，那就是对比练习。口语：朗读绘本时录音，跟原声对比。写作：读一篇文章先提炼纲要，过几天忘记原文后对着大纲重写，再和原文逐句对比。</p>`,
   related:["feedback-loop"]},
  {id:"far-transfer",name:"远迁移",en:"Far Transfer",cat:"principle",stars:4,links:1,
-  summary:"在与学习情境差异较大的多样场景下，能解决不同类型的问题。",
+  summary:"在与学习情境差异较大的多样场景下，能解决不同类型的问题。",cloze:{text:"在差异大的多样场景下能解决不同类型问题，叫____。",answer:"远迁移"},
   content:`<p>只有在与学习情景差异较大的多样场景下，能够解决不同类型的问题，才算实现了知识的远迁移（far transfer）。做法之一：针对同一个知识要点，看不同的人从不同角度如何界定、论证、举例。</p>`,
   related:["rich"]},
  {id:"rich",name:"丰富模式",en:"Rich Practice",cat:"principle",stars:3,links:2,
-  summary:"利用多样素材和主动参与的实践，在差异大的场景下练习，实现远迁移。",
+  summary:"利用多样素材和主动参与的实践，在差异大的场景下练习，实现远迁移。",cloze:{text:"丰富模式不是搞花样，而是利用多样素材和____来练习。",answer:"主动参与的实践"},
   content:`<p>所谓丰富模式，不是抛开教材的知识体系搞许多不必要的花样，而是利用丰富多样的素材、主动参与的实践，开展有效练习。练习要讲时机。严肃训练阶段前一定要铺垫兴趣引入，练习本身也要运用丰富模式。</p>`,
   related:["far-transfer","interleaved"]},
  {id:"two-pains",name:"两种学习之苦",en:"Two Pains of Learning",cat:"principle",stars:3,links:1,
-  summary:"无效练习→无意义感；无效反馈→惩罚感。解决了这两个，学习就不苦了。",
+  summary:"无效练习→无意义感；无效反馈→惩罚感。解决了这两个，学习就不苦了。",cloze:{text:"学习之苦：无效练习→无意义感，无效反馈→____。",answer:"惩罚感"},
   content:`<p>学习之苦自然也一分为二：其一是无效练习导致的无意义感，其二是无效反馈导致的惩罚感。前者靠有效练习的五种武器（穿插、分散、提取、费曼、卡片）来解决，后者靠有效反馈闭环和对比练习来解决。</p>`,
   related:["feedback-loop"]}
 ],
@@ -431,35 +462,35 @@ quizzes:[
 {id:"rhetoric-writing",num:"06",title:"写作与说服",en:"Rhetoric & Writing",summary:"记叙文抓矛盾冲突，论说文靠证据与架构；说服 = 逻辑 + 情感 + 信任 + 时机。",color:"#7B5EA7",
 concepts:[
  {id:"four-elements",name:"修辞四要素",en:"Four Rhetorical Elements",cat:"principle",stars:5,links:4,
-  summary:"Ethos信任、Logos逻辑、Pathos情感、Kairos时机——亚里士多德《修辞学》。",
+  summary:"Ethos信任、Logos逻辑、Pathos情感、Kairos时机——亚里士多德《修辞学》。",cloze:{text:"说服四要素：Ethos信任、Logos逻辑、Pathos情感、____。",answer:"Kairos时机"},
   content:`<p>人们在说服时往往借助三种力量让别人信服：信任（Ethos）、逻辑（Logos）和情感（Pathos）。现代研究基于亚里士多德的论述，整理出第四种说服要素：恰当的时机（Kairos）。</p>`,
   related:["logos","pathos","ethos","kairos"]},
  {id:"logos",name:"Logos 逻辑",en:"Logos",cat:"principle",stars:4,links:1,
-  summary:"逻辑是文章的主架构，主架构有缺陷就随时会塌。写作前必列三层大纲。",
+  summary:"逻辑是文章的主架构，主架构有缺陷就随时会塌。写作前必列三层大纲。",cloze:{text:"Logos是文章的主架构，写作前必列____大纲。",answer:"三层"},
   content:`<p>逻辑就好像建筑的主架构，如果主架构有重大缺陷，立不起来，随时可能坍塌。归纳是从个别现象提炼出一般规律，演绎是将一般规律应用到个别现象。写作前一定要列大纲，大纲需要有三层：抽象主旨→概念框架→具体事例。成品的大纲从左到右，从抽象主旨到具体事例排列。</p>`,
   related:["four-elements"]},
  {id:"pathos",name:"Pathos 情感",en:"Pathos",cat:"principle",stars:4,links:1,
-  summary:"希腊文原义“痛苦和体验”——借真实体验调动情感，反面论证通常更有力。",
+  summary:"希腊文原义“痛苦和体验”——借真实体验调动情感，反面论证通常更有力。",cloze:{text:"Pathos原义是痛苦和体验，____通常比正面更有力。",answer:"反面论证"},
   content:`<p>Pathos这个希腊词的意思是痛苦和体验。Pathos指借助真实体验，调动情感的力量来影响和说服。让读者/听众和你深深共情，超越你我的身体、时间与空间的物理界限。在说服的时候，欲要卖苦口良药，须先拨动心弦。往往不如从负面后果来讲：人对“得到”不足为奇，对“失去”的痛苦反应强烈，因此反面论证通常更有力。</p>`,
   related:["four-elements"]},
  {id:"ethos",name:"Ethos 信任",en:"Ethos",cat:"principle",stars:4,links:1,
-  summary:"展示自己是个怎样的人，能否得到对方的信任，是头等重要的事。",
+  summary:"展示自己是个怎样的人，能否得到对方的信任，是头等重要的事。",cloze:{text:"Ethos的核心是展示自己是个怎样的人，能否得到____。",answer:"对方的信任"},
   content:`<p>展示自己是个怎样的人，能否得到对方的信任，是头等重要的事。最主要的证据可以分为三大类：引用、案例及数据、实验等硬核证据。读书不要只关注结论，要注意搜集书中的数据、实验、案例、个人经历与事实证据。查理·芒格必须养成核对"检查清单"的习惯。</p>`,
   related:["four-elements"]},
  {id:"kairos",name:"Kairos 时机",en:"Kairos",cat:"principle",stars:4,links:1,
-  summary:"判断受众的关切与困惑，制造时机三步：拉注意力→颠覆世界观→抛出看法。",
+  summary:"判断受众的关切与困惑，制造时机三步：拉注意力→颠覆世界观→抛出看法。",cloze:{text:"Kairos三步：拉注意力→颠覆世界观→____。",answer:"抛出你的看法"},
   content:`<p>需要判断受众所关切的问题和困惑。感知并调动对方的关切，才能指出迫切要开辟的方向和应采取的行动。制造时机三步：第一步引发受众的共同注意，注意力拉手；第二步将与自己拉起了手的受众们猛地一拽，颠覆了人们过去坚信不疑的安稳世界观；第三步提出你的看法。讲微积分时先说"没有它就没有手机、计算机、微波炉"，先营造迫切性。</p>`,
   related:["four-elements"]},
  {id:"conflict",name:"矛盾冲突是主线",en:"Conflict as Mainline",cat:"principle",stars:5,links:1,
-  summary:"记叙文真正的主线是矛盾冲突，5W2H只是服务于它的具体事例。",
+  summary:"记叙文真正的主线是矛盾冲突，5W2H只是服务于它的具体事例。",cloze:{text:"记叙文真正的主线是____，5W2H只是服务于它的事例。",answer:"矛盾冲突"},
   content:`<p>叙述一件事情，自然少不了"5W2H"。但叙述事件一样要挖掘出推动其发展的深层推动力——矛盾冲突。矛盾冲突是这一叙述真正的主线，也就是三级笔记的第二级概念框架；而时间线和5W2H信息属于笔记的第三级具体事例，服务于矛盾冲突。</p>`,
   related:["three-level-notes"]},
  {id:"three-level-notes",name:"三级笔记法",en:"Three-Level Notes",cat:"principle",stars:5,links:2,
-  summary:"模式抓取→三级笔记→仿写对比，拿着笔记就能复述原文。",
+  summary:"模式抓取→三级笔记→仿写对比，拿着笔记就能复述原文。",cloze:{text:"三级笔记法：模式抓取→____→仿写对比。",answer:"三级笔记"},
   content:`<p>先用几分钟快速划出关键词，回答各种what、how和why问题，列出对立项，并得出文章主旨，这是对文章进行的模式抓取；再用几分钟整理出原文的三级笔记，这个笔记不是现成的，由你自己经过多次思考判断形成的，所以拿着这个笔记，你已经能复述原文了；过几天，花半小时对着三级笔记，调取自己的相关背景知识和生活体验，仿写出一篇文章，再将自己写出的文章和原文对比。</p>`,
   related:["conflict","abstract-to-concrete"]},
  {id:"abstract-to-concrete",name:"变抽象为具体",en:"Abstract to Concrete",cat:"principle",stars:4,links:1,
-  summary:"再抽象的原理也要用类比、隐喻、拟人，变触手可及；神与形相互充盈。",
+  summary:"再抽象的原理也要用类比、隐喻、拟人，变触手可及；神与形相互充盈。",cloze:{text:"老舍用钢笔、粉笔、薪水等具体事物，体现____的写作原则。",answer:"变抽象为具体"},
   content:`<p>变抽象为具体：再难懂、再抽象的知识和原理，都需要进行类比或者隐喻，以一个生动的画面来呈现。变静态为动态，变结论为问题，聚焦中心矛盾。老舍写"当作家—拿钢笔；当老师—拿粉笔；不能自我完善—自误误人；养活自己—薪水"，用的词都是具体事物。抽象的道理总是贫乏而枯竭的，生命中直接感受的真实体验才是长青和多变的。神与形应当相互充盈，缺一不可。</p>`,
   related:["three-level-notes"]}
 ],
@@ -478,27 +509,27 @@ quizzes:[
 {id:"thinking-fast-slow",num:"07",title:"思考，快与慢",en:"Thinking, Fast and Slow",summary:"卡尼曼把大脑拆成“快”与“慢”两套系统，大多数决策失误，都源于该慢的时候让快系统偷懒。",color:"#4A9E5C",
 concepts:[
  {id:"system1",name:"系统1（快）",en:"System 1 (Fast)",cat:"principle",stars:5,links:2,
-  summary:"自动、即时、不费力、靠直觉，是默认的“省电模式”，也最容易被偏见劫持。",
+  summary:"自动、即时、不费力、靠直觉，是默认的“省电模式”，也最容易被偏见劫持。",cloze:{text:"系统1是自动、即时、不费力的____，是默认省电模式。",answer:"直觉系统"},
   content:`<p>系统1是自动、即时、不费力、靠直觉的。它是默认的“省电模式”，会用经验法则快速给出答案，却常常在复杂判断里出错。系统1不是bug，而是进化出来的节能策略。真正要练的不是"永远理性"，而是识别什么时候该切到系统2。</p>`,
   related:["system2","energy-saving"]},
  {id:"system2",name:"系统2（慢）",en:"System 2 (Slow)",cat:"principle",stars:5,links:1,
-  summary:"需要主动调用注意力，费力，负责推理、计算与自我控制。",
+  summary:"需要主动调用注意力，费力，负责推理、计算与自我控制。",cloze:{text:"系统2需要主动调用注意力，负责____、计算与自我控制。",answer:"推理"},
   content:`<p>系统2需要主动调用注意力，费力，负责推理、计算与自我控制。大脑虽然只占身体2%的重量，却消耗了全身20%的能量。调用系统2是昂贵的，所以大脑能省则省——这就是为什么大多数时候我们在用系统1做决策。</p>`,
   related:["system1"]},
  {id:"anchoring",name:"锚定效应",en:"Anchoring Effect",cat:"principle",stars:5,links:1,
-  summary:"先出现的数字会成为“锚”，哪怕与问题毫无关系，也会把后续判断拉向它。",
+  summary:"先出现的数字会成为“锚”，哪怕与问题毫无关系，也会把后续判断拉向它。",cloze:{text:"先出现的数字会成为____，哪怕无关也会拉偏后续判断。",answer:"锚"},
   content:`<p>先出现的数字会成为“锚”，哪怕它与问题毫无关系，也会把后续判断拉向它。这是系统1在偷懒——它抓住最先出现的信息作为参照点，然后在这个参照点附近调整，而调整往往是不充分的。</p>`,
   related:["system1"]},
  {id:"peak-end",name:"峰终定律",en:"Peak-End Rule",cat:"principle",stars:4,links:1,
-  summary:"人对一段体验的记忆，主要由高峰时刻和结尾决定，而不是全程感受的平均值。",
+  summary:"人对一段体验的记忆，主要由高峰时刻和结尾决定，而不是全程感受的平均值。",cloze:{text:"人对体验的记忆由高峰时刻和____决定。",answer:"结尾"},
   content:`<p>人对一段体验的记忆，主要由高峰时刻和结尾决定，而不是全程感受的平均值。这意味着一段体验的"好"与"坏"，不取决于过程中的平均感受，而取决于最高峰和最后时刻。这对产品设计、服务体验、演讲结尾都有重要启示。</p>`,
   related:["system1"]},
  {id:"availability",name:"可得性启发",en:"Availability Heuristic",cat:"principle",stars:4,links:1,
-  summary:"越容易想起的例子，越被当成“常见”或“重要”——鲜活的画面会扭曲概率判断。",
+  summary:"越容易想起的例子，越被当成“常见”或“重要”——鲜活的画面会扭曲概率判断。",cloze:{text:"越容易想起的例子越被当成常见，这叫____。",answer:"可得性启发"},
   content:`<p>越容易想起的例子，越被我们当成"常见"或"重要"——鲜活的画面会扭曲概率判断。系统1用"想不想得起来"来代替"概率有多大"，这在大多数时候够用，但在涉及风险评估时会严重出错——比如飞机事故画面鲜活，人们就觉得坐飞机危险，但实际上飞机是最安全的交通工具。</p>`,
   related:["system1"]},
  {id:"energy-saving",name:"节能模式",en:"Energy-Saving Mode",cat:"principle",stars:4,links:1,
-  summary:"系统1是默认的省电模式，该切系统2的时候没切，就是大多数决策失误的根源。",
+  summary:"系统1是默认的省电模式，该切系统2的时候没切，就是大多数决策失误的根源。",cloze:{text:"系统1是默认的省电模式，该切系统2的时候没切就是____的根源。",answer:"大多数决策失误"},
   content:`<p>系统1是默认的"省电模式"。真正要练的不是"永远理性"，而是识别什么时候该切到系统2：决策金额大、后果不可逆、或有人在带节奏的时候。我们对自己了解得越少，就越自信——这正是系统1的危险之处。</p>`,
   related:["system1"]}
 ],
@@ -519,6 +550,17 @@ quizzes:[
 // 全局状态
 // ============================================================
 let currentBook = null;
+
+// === 掌握状态系统 ===
+const MASTERY_KEY = 'garden_mastery_v1';
+function getMastered(){try{return new Set(JSON.parse(localStorage.getItem(MASTERY_KEY)||'[]'))}catch(e){return new Set()}}
+function saveMastered(s){localStorage.setItem(MASTERY_KEY,JSON.stringify([...s]))}
+function isMastered(bookId,conceptId){return getMastered().has(bookId+'/'+conceptId)}
+function setMastered(bookId,conceptId,val){const s=getMastered();const k=bookId+'/'+conceptId;if(val)s.add(k);else s.delete(k);saveMastered(s)}
+function toggleMastery(bookId,conceptId){const v=!isMastered(bookId,conceptId);setMastered(bookId,conceptId,v);renderConcept(conceptId);}
+function masteredCount(bookId){const s=getMastered();let n=0;s.forEach(k=>{if(k.startsWith(bookId+'/'))n++});return n}
+function totalMastered(){return getMastered().size}
+
 let gameState = {level:0,question:0,correct:0,completed:[]};
 let graphInitializedFor = null;
 
@@ -593,8 +635,12 @@ function renderHome(){
     <div class="stats-row">
       <div class="stat"><div class="stat-num">${BOOKS.length}</div><div class="stat-label">本书籍</div></div>
       <div class="stat"><div class="stat-num">${totalConcepts}</div><div class="stat-label">核心概念</div></div>
-      <div class="stat"><div class="stat-num">${totalLinks}</div><div class="stat-label">概念关联</div></div>
+      <div class="stat"><div class="stat-num">${totalMastered()}</div><div class="stat-label">已掌握</div></div>
       <div class="stat"><div class="stat-num">${totalQuizzes}<small> 题</small></div><div class="stat-label">闯关题目</div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar"><div class="progress-bar-fill" style="width:${Math.round(totalMastered()/totalConcepts*100)}%"></div></div>
+      <div class="progress-text">全局学习进度：${totalMastered()} / ${totalConcepts} 个概念已掌握 · 知识网络正在生长</div>
     </div>
     <h2 class="section-title">书籍</h2>
     <p class="section-sub">点击任意书籍进入其概念体系</p>
@@ -608,6 +654,7 @@ function renderHome(){
           <div class="bc-summary">${b.summary}</div>
           <div class="bc-meta">
             <span>${b.concepts.length} 概念</span>
+            <span>${masteredCount(b.id)} 已掌握</span>
             <span>${b.quizzes.length} 关</span>
             <span>${b.quizzes.reduce((a,q)=>a+q.length,0)} 题</span>
           </div>
@@ -630,9 +677,13 @@ function renderBookHome(){
     </div>
     <div class="book-stats">
       <div class="stat"><div class="stat-num">${b.concepts.length}</div><div class="stat-label">核心概念</div></div>
-      <div class="stat"><div class="stat-num">${b.concepts.reduce((a,c)=>a+c.links,0)}</div><div class="stat-label">概念关联</div></div>
+      <div class="stat"><div class="stat-num">${masteredCount(b.id)}</div><div class="stat-label">已掌握</div></div>
       <div class="stat"><div class="stat-num">${b.quizzes.length}<small> 关</small></div><div class="stat-label">闯关测试</div></div>
       <div class="stat"><div class="stat-num">${totalQ}<small> 题</small></div><div class="stat-label">测试题目</div></div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar"><div class="progress-bar-fill" style="width:${Math.round(masteredCount(b.id)/b.concepts.length*100)}%"></div></div>
+      <div class="progress-text">学习进度：${masteredCount(b.id)} / ${b.concepts.length} 个概念已掌握（${Math.round(masteredCount(b.id)/b.concepts.length*100)}%）</div>
     </div>
     <h2 class="section-title">核心概念</h2>
     <p class="section-sub">点击任意概念进入详情页</p>
@@ -652,14 +703,17 @@ function renderIndex(){
 }
 
 function renderConceptTableHtml(concepts){
-  return `<table class="concept-table"><thead><tr><th>#</th><th>概念</th><th>类别</th><th>重要度</th><th>关联</th></tr></thead><tbody>` +
-    concepts.map((c,i)=>`<tr onclick="location.hash='#/book/${currentBook.id}/concept/${c.id}'" style="cursor:pointer">
+  return `<table class="concept-table"><thead><tr><th>#</th><th>概念</th><th>类别</th><th>重要度</th><th>关联</th><th>状态</th></tr></thead><tbody>` +
+    concepts.map((c,i)=>{
+      const m = isMastered(currentBook.id,c.id);
+      return `<tr class="${m?'mastered-row':''}" onclick="location.hash='#/book/${currentBook.id}/concept/${c.id}'" style="cursor:pointer">
       <td class="c-num">${String(i+1).padStart(2,'0')}</td>
       <td class="c-name">${c.name}<small>${c.en}</small></td>
       <td class="c-cat">${catLabel(c.cat)}</td>
       <td><span class="stars">${"★".repeat(c.stars)}${"☆".repeat(5-c.stars)}</span></td>
       <td class="c-links">→ ${c.links}</td>
-    </tr>`).join("") + "</tbody></table>";
+      <td><span class="mastery-badge ${m?'mastered':'new'}">${m?'✓ 已掌握':'○ 未掌握'}</span></td>
+    </tr>`}).join("") + "</tbody></table>";
 }
 
 function catLabel(cat){
@@ -675,6 +729,28 @@ function renderConcept(cid){
   if(!c){location.hash=`#/book/${b.id}`;return}
   const related = c.related.map(rid=>b.concepts.find(x=>x.id===rid)).filter(Boolean);
   const idx = b.concepts.indexOf(c);
+  const mastered = isMastered(b.id,c.id);
+  // 原文挖空
+  let clozeHtml = '';
+  if(c.cloze){
+    clozeHtml = `<div class="cloze-block">
+      <div class="cl-label">📖 原文挖空 · 语境化提取</div>
+      <div class="cl-sentence">${c.cloze.text.replace('____','<span class="cl-blank" onclick="this.classList.toggle(\'revealed\');this.textContent=this.classList.contains(\'revealed\')?\''+c.cloze.answer+'\':\'\'">____</span>')}</div>
+      <div class="cl-hint">点击空格揭示答案 · 像 Language Reactor 的模糊字幕一样，先想再看</div>
+    </div>`;
+  }
+  // 段落自测（通用2问 + 概念特定1问）
+  const checks = [
+    {q:"用自己的话复述这个概念的核心含义。", a:c.summary},
+    {q:"这个概念能解决什么实际问题？举一个你生活中的例子。", a:"提示：回想你最近一次学习/工作场景，这个概念如何帮你做得更好。"},
+  ];
+  const checksHtml = checks.map((chk,i)=>`
+    <div class="check-block" id="cb-${i}">
+      <div class="cb-label">✍️ 段落自测 ${i+1}</div>
+      <div class="cb-q">${chk.q}</div>
+      <span class="cb-toggle" onclick="document.getElementById('cb-${i}').classList.toggle('open')">显示参考 →</span>
+      <div class="cb-a">${chk.a}</div>
+    </div>`).join('');
   document.getElementById("conceptDetail").innerHTML = `
     <div class="breadcrumb"><a href="#/">全部书籍</a> / <a href="#/book/${b.id}">${b.title}</a> / <a href="#/book/${b.id}/index">概念索引</a> / ${c.name}</div>
     <div class="concept-meta">
@@ -682,15 +758,24 @@ function renderConcept(cid){
       <span class="meta-item">重要度 <strong>${"★".repeat(c.stars)}</strong></span>
       <span class="meta-item">关联概念 <strong>${c.links}</strong></span>
       <span class="meta-item">编号 <strong>${String(idx+1).padStart(2,'0')}</strong></span>
+      <span class="mastery-badge ${mastered?'mastered':'new'}">${mastered?'✓ 已掌握':'未掌握'}</span>
     </div>
     <h1>${c.name}</h1>
     <div class="en-title">${c.en}</div>
     <div class="concept-body">${c.content}</div>
+    ${clozeHtml}
+    <div style="margin-top:32px">
+      <h3 style="font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:4px">阅读即学习</h3>
+      <p style="font-size:12px;color:var(--ink-faint);margin-bottom:14px">读完正文，先自己回答，再看参考——这是主动提取，不是被动阅读</p>
+      ${checksHtml}
+    </div>
+    <button class="mastery-btn ${mastered?'is-mastered':'not-mastered'}" onclick="toggleMastery('${b.id}','${c.id}')">${mastered?'✓ 已掌握（点击取消）':'标记为已掌握'}</button>
     <div class="related-section">
       <h3>关联概念</h3>
       <div class="related-cards">
         ${related.map(r=>`<div class="related-card" onclick="location.hash='#/book/${b.id}/concept/${r.id}'">
           <div class="rc-name">${r.name}</div><div class="rc-en">${r.en}</div>
+          ${isMastered(b.id,r.id)?'<div style="font-size:10px;color:var(--sage);margin-top:2px">✓ 已掌握</div>':''}
         </div>`).join("")}
       </div>
     </div>`;
@@ -710,7 +795,7 @@ function renderGraph(){
       <div class="lg-item"><div class="lg-dot" style="background:var(--accent)"></div>练习方法</div>
       <div class="lg-item"><div class="lg-dot" style="background:var(--sage)"></div>反馈机制</div>
       <div class="lg-item"><div class="lg-dot" style="background:var(--lemon)"></div>核心原理</div>
-      <div class="lg-item"><div class="lg-dot" style="background:#7B5EA7"></div>概念</div>
+      <div class="lg-item"><div class="lg-dot" style="background:#7B5EA7"></div>概念</div><div class="lg-item"><div class="lg-dot" style="background:var(--sage);box-shadow:0 0 6px var(--sage)"></div>已掌握</div>
     </div>`;
   drawGraph(b);
 }
@@ -747,8 +832,9 @@ function drawGraph(b){
   let nodesHtml="";
   concepts.forEach((c,i)=>{
     const p=positions[c.id];if(!p)return;
-    nodesHtml+=`<g class="graph-node" onclick="location.hash='#/book/${b.id}/concept/${c.id}'" transform="translate(${p.x},${p.y})">
-      <circle r="30" fill="${catColor[c.cat]||'#999'}" stroke="#fff" stroke-width="3" opacity="0.92"/>
+    const m = isMastered(b.id,c.id);
+    nodesHtml+=`<g class="graph-node ${m?'mastered':''}" onclick="location.hash='#/book/${b.id}/concept/${c.id}'" transform="translate(${p.x},${p.y})">
+      <circle r="${m?34:30}" fill="${catColor[c.cat]||'#999'}" stroke="${m?'#4A9E5C':'#fff'}" stroke-width="${m?4:3}" opacity="0.92"/>
       <text dy="-3">${String(i+1).padStart(2,'0')}</text>
       <text dy="11" style="font-size:9px;font-weight:500">${c.name.length>4?c.name.slice(0,4):c.name}</text>
     </g>`;
@@ -791,7 +877,11 @@ function renderGame(){
       const i=+btn.dataset.i;const all=document.querySelectorAll(".quiz-option");
       all.forEach(x=>x.disabled=true);
       const fb=document.getElementById("quizFeedback");
-      if(i===q.a){btn.classList.add("right");fb.className="quiz-feedback show good";fb.textContent="✓ 答对了！提取练习生效。";gameState.correct++;}
+      if(i===q.a){btn.classList.add("right");fb.className="quiz-feedback show good";fb.textContent="✓ 答对了！提取练习生效。";gameState.correct++;
+        // 标记本题涉及的概念为已掌握（用题目关键词匹配）
+        const qtext = q.q.toLowerCase();
+        b.concepts.forEach(c=>{if(qtext.includes(c.name)||qtext.includes(c.en.toLowerCase()))setMastered(b.id,c.id,true)});
+      }
       else{btn.classList.add("wrong");all[q.a].classList.add("right");fb.className="quiz-feedback show bad";fb.textContent="✗ 正确答案："+q.opts[q.a];}
       document.getElementById("quizNext").style.display="block";
     };
