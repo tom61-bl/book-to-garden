@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>知识花园 · 读书笔记互动平台</title>
+<title>知识花园 · Book-to-Garden 读书笔记互动平台</title>
+<meta name="description" content="把 Markdown 读书笔记一键变成交互式数字花园：概念索引、SVG 知识图谱、原文挖空提取、闯关测试与 SM-2 间隔重复复习。">
+<meta property="og:title" content="知识花园 · Book-to-Garden 读书笔记互动平台">
+<meta property="og:description" content="Turn Markdown reading notes into an interactive digital garden, SVG knowledge graph, cloze retrieval cards, and SM-2 spaced repetition.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tom61-bl.github.io/book-to-garden/garden.html">
+<meta property="og:image" content="https://tom61-bl.github.io/book-to-garden/assets/preview-garden.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +20,7 @@
   --serif:"Cormorant Garamond","Noto Serif SC",Georgia,serif;--sans:"Inter","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.6}
 a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:inherit}
 .topbar{position:sticky;top:0;z-index:100;background:rgba(250,248,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
@@ -38,6 +46,7 @@ a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:point
 .hero h1{font-family:var(--serif);font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
 .hero h1 em{font-style:italic;color:var(--accent)}
 .hero-sub{font-size:17px;color:var(--ink-soft);max-width:580px;margin-top:16px;line-height:1.7}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
 .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:36px 0}
 .stat{background:var(--paper);padding:22px 20px}
 .stat-num{font-family:var(--serif);font-size:36px;font-weight:600;line-height:1}
@@ -45,8 +54,8 @@ a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:point
 .stat-label{font-size:11px;color:var(--ink-soft);margin-top:8px;letter-spacing:.5px}
 .section-title{font-family:var(--serif);font-size:30px;font-weight:600;margin:48px 0 6px}
 .section-sub{font-size:14px;color:var(--ink-soft);margin-bottom:24px}
-.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-.book-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.book-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--book-color,var(--accent));border-radius:16px;padding:28px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
 .book-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
 .book-card .bc-num{font-family:var(--serif);font-size:14px;color:var(--ink-faint);font-weight:600}
 .book-card .bc-title{font-family:var(--serif);font-size:24px;font-weight:600;margin:8px 0 4px;line-height:1.2}
@@ -70,6 +79,7 @@ a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:point
 .book-stats .stat-num{font-size:28px}
 
 /* 概念表 */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
 .concept-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .concept-table th{text-align:left;padding:13px 18px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-faint);font-weight:600;border-bottom:1px solid var(--border);background:var(--paper-2)}
 .concept-table td{padding:14px 18px;border-bottom:1px solid var(--border);font-size:14px}
@@ -143,10 +153,20 @@ a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:point
 .victory h2{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--accent);margin-bottom:10px}
 .victory p{color:var(--ink-soft);font-size:15px}
 @media(max-width:760px){
-  .topbar-inner{padding:0 16px;gap:10px}.nav-links{display:none}.search-box{flex:1}
-  .hero h1{font-size:36px}.stats-row{grid-template-columns:repeat(2,1fr)}
-  .concept-detail h1{font-size:34px}.page{padding:28px 16px 56px}
+  .topbar-inner{padding:10px 16px;height:auto;gap:10px;flex-wrap:wrap}
+  .nav-links{order:3;flex-basis:100%;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .nav-links a{padding:6px 10px;font-size:12.5px}
+  .search-box{flex:1;min-width:140px}
+  .hero{padding:28px 0 20px}
+  .hero h1{font-size:34px}.stats-row{grid-template-columns:repeat(2,1fr)}
+  .concept-detail h1{font-size:32px}.page{padding:24px 16px 56px}
   .book-stats{grid-template-columns:repeat(2,1fr)}
+  .book-hero h1{font-size:32px}
+  .concept-table th:nth-child(3),.concept-table td:nth-child(3),
+  .concept-table th:nth-child(5),.concept-table td:nth-child(5){display:none}
+  .concept-table th,.concept-table td{padding:11px 10px;font-size:13px}
+  .graph-container{height:400px}
+  .quiz-card{padding:22px 18px}
 }
 
 /* === LR 风格：段落自问 + 挖空 + 掌握状态 === */
@@ -602,21 +622,39 @@ function navigate(){
   }
   // 全局首页
   renderHome();
+  renderGlobalNav();
   document.getElementById("view-home").classList.add("active");
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",navigate);
 
+function renderGlobalNav(){
+  document.getElementById("navLinks").innerHTML = `
+    <a href="#/" class="active">知识花园</a>
+    <a href="review.html">SM-2 复习</a>
+    <a href="index.html">阅读杂志</a>
+    <a href="demo.html">单书 Demo</a>`;
+}
+
+function jumpRandomConcept(){
+  const all = [];
+  BOOKS.forEach(b=>b.concepts.forEach(c=>{ if(!isMastered(b.id,c.id)) all.push({b,c}); }));
+  const pool = all.length ? all : BOOKS.flatMap(b=>b.concepts.map(c=>({b,c})));
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  if(pick) location.hash = `#/book/${pick.b.id}/concept/${pick.c.id}`;
+}
+
 function renderBookNav(){
   if(!currentBook)return;
   const nav = document.getElementById("navLinks");
-  const sub = location.hash.split("/").slice(2).join("/") || "";
+  const sub = location.hash.split("/").slice(3).join("/") || "";
   nav.innerHTML = `
-    <a href="#/" class="${sub===''?'active':''}">全部书籍</a>
+    <a href="#/">全部书籍</a>
     <a href="#/book/${currentBook.id}" class="${sub===''?'active':''}">${currentBook.title}</a>
     <a href="#/book/${currentBook.id}/index" class="${sub==='index'?'active':''}">概念索引</a>
     <a href="#/book/${currentBook.id}/graph" class="${sub==='graph'?'active':''}">知识图谱</a>
-    <a href="#/book/${currentBook.id}/game" class="${sub==='game'?'active':''}">闯关游戏</a>`;
+    <a href="#/book/${currentBook.id}/game" class="${sub==='game'?'active':''}">闯关游戏</a>
+    <a href="review.html">SM-2 复习</a>`;
 }
 
 // ============================================================
@@ -628,9 +666,14 @@ function renderHome(){
   const totalLinks = BOOKS.reduce((s,b)=>s+b.concepts.reduce((a,c)=>a+c.links,0),0);
   document.getElementById("homeContent").innerHTML = `
     <div class="hero">
-      <div class="hero-eyebrow">读书笔记互动平台</div>
+      <div class="hero-eyebrow">读书笔记互动平台 · SM-2 Spaced Repetition</div>
       <h1>把读书笔记变成<em>可以玩的知识花园</em></h1>
-      <p class="hero-sub">每一本书都被拆解成概念网络——可以浏览索引、探索图谱、闯关测试。不是被动阅读，是主动构建。</p>
+      <p class="hero-sub">每一本书都被拆解成概念网络——浏览索引、探索图谱、原文挖空提取、闯关测试与 SM-2 间隔重复。不是被动阅读，是主动构建。</p>
+      <div class="hero-cta">
+        <a href="review.html" class="btn btn-primary">开始 SM-2 翻牌复习 →</a>
+        <button class="btn btn-ghost" onclick="jumpRandomConcept()">随机抽概念自测</button>
+        <a href="index.html" class="btn btn-ghost">杂志风全文阅读</a>
+      </div>
     </div>
     <div class="stats-row">
       <div class="stat"><div class="stat-num">${BOOKS.length}</div><div class="stat-label">本书籍</div></div>
@@ -646,7 +689,7 @@ function renderHome(){
     <p class="section-sub">点击任意书籍进入其概念体系</p>
     <div class="book-grid">
       ${BOOKS.map(b=>`
-        <div class="book-card" onclick="location.hash='#/book/${b.id}'">
+        <div class="book-card" style="--book-color:${b.color}" onclick="location.hash='#/book/${b.id}'">
           <div class="bc-arrow">→</div>
           <div class="bc-num">${b.num}</div>
           <div class="bc-title">${b.title}</div>
@@ -703,7 +746,7 @@ function renderIndex(){
 }
 
 function renderConceptTableHtml(concepts){
-  return `<table class="concept-table"><thead><tr><th>#</th><th>概念</th><th>类别</th><th>重要度</th><th>关联</th><th>状态</th></tr></thead><tbody>` +
+  return `<div class="table-wrap"><table class="concept-table"><thead><tr><th>#</th><th>概念</th><th>类别</th><th>重要度</th><th>关联</th><th>状态</th></tr></thead><tbody>` +
     concepts.map((c,i)=>{
       const m = isMastered(currentBook.id,c.id);
       return `<tr class="${m?'mastered-row':''}" onclick="location.hash='#/book/${currentBook.id}/concept/${c.id}'" style="cursor:pointer">
@@ -713,7 +756,7 @@ function renderConceptTableHtml(concepts){
       <td><span class="stars">${"★".repeat(c.stars)}${"☆".repeat(5-c.stars)}</span></td>
       <td class="c-links">→ ${c.links}</td>
       <td><span class="mastery-badge ${m?'mastered':'new'}">${m?'✓ 已掌握':'○ 未掌握'}</span></td>
-    </tr>`}).join("") + "</tbody></table>";
+    </tr>`}).join("") + "</tbody></table></div>";
 }
 
 function catLabel(cat){
@@ -851,7 +894,7 @@ function initGame(){
 }
 function renderGame(){
   const b = currentBook;
-  renderProgress(b);
+  const progressHtml = renderProgress(b);
   const content = document.getElementById("gameContent");
   if(gameState.level >= b.quizzes.length){
     content.innerHTML = renderVictory(b);return;
@@ -861,6 +904,7 @@ function renderGame(){
   content.innerHTML = `
     <div class="breadcrumb"><a href="#/">全部书籍</a> / <a href="#/book/${b.id}">${b.title}</a> / 闯关游戏</div>
     <div class="game-header"><h2>概念闯关</h2><p>读完一页，做对题，点亮知识地图。${b.quizzes.length}关 ${b.quizzes.reduce((a,q)=>a+q.length,0)}题，全对通关。</p></div>
+    ${progressHtml}
     <div class="quiz-card">
       <div class="q-num">第 ${gameState.level+1} 关 · 第 ${gameState.question+1}/${quiz.length} 题</div>
       <div class="q-text">${q.q}</div>
@@ -907,7 +951,7 @@ function renderProgress(b){
     html+=`<div class="${cls}">${gameState.completed.includes(i)?'✓':i+1}</div>`;
   }
   html+=`</div>`;
-  // 进度条放在 gameContent 里由 renderGame 输出，这里不单独操作 DOM
+  return html;
 }
 function renderVictory(b){
   const totalQ = b.quizzes.reduce((a,q)=>a+q.length,0);

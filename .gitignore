@@ -1,11 +1,16 @@
-# 构建产物与依赖
+# Build artifacts & dependencies
 node_modules/
-quartz/public/
-quartz/.quartz-cache/
 tools/out/
 .preview/
+__pycache__/
+*.pyc
+.pytest_cache/
 
-# 系统/编辑器
+# Optional Quartz local workspace
+quartz/public/
+quartz/.quartz-cache/
+
+# OS / Editor
 .DS_Store
 Thumbs.db
 *.log
