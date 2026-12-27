@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>有效练习与有效反馈 · 知识花园 Demo</title>
+<title>有效练习与有效反馈 · Book-to-Garden 知识花园 Demo</title>
+<meta name="description" content="《内驱式学习》第三章交互式知识花园 Demo：10 个核心概念、知识图谱、3 关闯关测试与 SM-2 间隔重复复习。">
+<meta property="og:title" content="有效练习与有效反馈 · Book-to-Garden 知识花园 Demo">
+<meta property="og:description" content="Interactive single-book digital garden demo with concept graph, active recall, and quiz progression.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tom61-bl.github.io/book-to-garden/demo.html">
+<meta property="og:image" content="https://tom61-bl.github.io/book-to-garden/assets/preview-garden.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +22,7 @@
   --sans:"Inter","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-weight:400;-webkit-font-smoothing:antialiased;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:inherit}
@@ -51,7 +59,7 @@ button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:
 .hero h1{font-family:var(--serif);font-size:64px;line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
 .hero h1 em{font-style:italic;color:var(--accent)}
 .hero-sub{font-size:18px;color:var(--ink-soft);max-width:600px;margin-top:20px;line-height:1.7}
-.hero-cta{display:flex;gap:12px;margin-top:36px}
+.hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:500;transition:.15s;cursor:pointer}
 .btn-primary{background:var(--ink);color:var(--paper)}
 .btn-primary:hover{background:var(--accent)}
@@ -68,6 +76,7 @@ button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:
 .section-sub{font-size:14px;color:var(--ink-soft);margin-bottom:24px}
 
 /* 概念索引表 */
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
 .concept-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .concept-table th{text-align:left;padding:14px 20px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-faint);font-weight:600;border-bottom:1px solid var(--border);background:var(--paper-2)}
 .concept-table td{padding:16px 20px;border-bottom:1px solid var(--border);font-size:14px}
@@ -159,13 +168,20 @@ button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:
 .victory p{color:var(--ink-soft);font-size:16px}
 
 @media(max-width:760px){
-  .topbar-inner{padding:0 16px;gap:12px}
-  .nav-links{display:none}
-  .search-box{flex:1}
-  .hero h1{font-size:40px}
+  .topbar-inner{padding:10px 16px;height:auto;gap:10px;flex-wrap:wrap}
+  .nav-links{order:3;flex-basis:100%;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .nav-links a{padding:6px 10px;font-size:12.5px}
+  .search-box{flex:1;min-width:140px}
+  .hero{padding:32px 0 24px}
+  .hero h1{font-size:36px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .concept-detail h1{font-size:36px}
-  .page{padding:32px 16px 64px}
+  .concept-detail h1{font-size:34px}
+  .page{padding:24px 16px 56px}
+  .concept-table th:nth-child(3),.concept-table td:nth-child(3),
+  .concept-table th:nth-child(5),.concept-table td:nth-child(5){display:none}
+  .concept-table th,.concept-table td{padding:11px 10px;font-size:13px}
+  .knowledge-map{grid-template-columns:repeat(2,1fr)}
+  .graph-container{height:400px}
 }
 </style>
 </head>
@@ -180,6 +196,8 @@ button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:
       <a href="#/index" data-view="index">概念索引</a>
       <a href="#/graph" data-view="graph">知识图谱</a>
       <a href="#/game" data-view="game">闯关游戏</a>
+      <a href="garden.html">全部 7 本书</a>
+      <a href="review.html">SM-2 复习</a>
     </nav>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="搜索概念…">
@@ -211,7 +229,7 @@ button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:
 
     <h2 class="section-title">核心概念</h2>
     <p class="section-sub">点击任意概念进入详情页，查看定义、原理、实例与关联概念</p>
-    <table class="concept-table" id="homeConceptTable"></table>
+    <div class="table-wrap"><table class="concept-table" id="homeConceptTable"></table></div>
   </div>
 </div>
 
@@ -221,7 +239,7 @@ button{font-family:var(--sans);cursor:pointer;border:none;background:none;color:
     <div class="breadcrumb"><a href="#/">首页</a> / 概念索引</div>
     <h1 style="font-family:var(--serif);font-size:44px;font-weight:600;margin-bottom:8px">全部概念</h1>
     <p style="color:var(--ink-soft);font-size:14px;margin-bottom:32px">按类别、关联数、重要度浏览。每个概念均含长文详解、实践方法、双链网络。</p>
-    <table class="concept-table" id="indexConceptTable"></table>
+    <div class="table-wrap"><table class="concept-table" id="indexConceptTable"></table></div>
   </div>
 </div>
 
